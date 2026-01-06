@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nexus-column-prune-service
+  namespace: nexus1
+  labels:
+    app: nexus-column-prune
+spec:
+  type: NodePort
+  ports:
+    - port: 8501
+      targetPort: 8501
+      protocol: TCP
+  selector:
+    app: nexus-column-prune
